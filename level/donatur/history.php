@@ -1,3 +1,34 @@
+<?php
+/* Langkah 5: riwayat pesanan donatur (menggantikan history.html). Simpan di level/donatur/history.php
+ * - Hanya pesanan selesai atau batal untuk menu milik donatur yang login.
+ * - Angka "Bulan ini" dihitung dari tanggal pesanan dibuat (tabel orders belum punya kolom tanggal selesai). */
+require_once __DIR__ . '/../../lib/pesanan.php';
+
+$user = require_role('donatur');
+$pdo  = db();
+
+$awalBulan = date('Y-m-01 00:00:00');
+
+/* Statistik bulan ini */
+$st = $pdo->prepare("SELECT
+        COALESCE(SUM(o.status = 'selesai'), 0)                                   AS selesai,
+        COALESCE(SUM(o.status = 'batal'), 0)                                     AS batal,
+        COALESCE(SUM(CASE WHEN o.status = 'selesai' THEN o.total ELSE 0 END), 0) AS pendapatan
+    FROM orders o JOIN menus m ON m.id = o.menu_id
+    WHERE m.donatur_id = ? AND o.created_at >= ?");
+$st->execute([$user['id'], $awalBulan]);
+$stat = $st->fetch();
+
+/* Daftar riwayat */
+$st = $pdo->prepare("SELECT o.id, o.qty, o.total, o.status, o.created_at, m.nama AS menu, u.nama AS pembeli
+                     FROM orders o
+                     JOIN menus m ON m.id = o.menu_id
+                     JOIN users u ON u.id = o.buyer_id
+                     WHERE m.donatur_id = ? AND o.status IN ('selesai', 'batal')
+                     ORDER BY o.created_at DESC, o.id DESC");
+$st->execute([$user['id']]);
+$riwayat = $st->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -30,17 +61,17 @@
                 <div class="stat-grid">
                 <div class="stat-card">
                     <div class="stat-top"><span class="stat-label">Selesai</span><span class="stat-icon" data-icon="check" data-size="18"></span></div>
-                    <div class="stat-value">58</div>
+                    <div class="stat-value"><?= (int) $stat['selesai'] ?></div>
                     <div class="stat-note">Bulan ini</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-top"><span class="stat-label">Dibatalkan</span><span class="stat-icon" data-icon="x" data-size="18"></span></div>
-                    <div class="stat-value">4</div>
+                    <div class="stat-value"><?= (int) $stat['batal'] ?></div>
                     <div class="stat-note">Bulan ini</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-top"><span class="stat-label">Pendapatan</span><span class="stat-icon" data-icon="coin" data-size="18"></span></div>
-                    <div class="stat-value">Rp 540.000</div>
+                    <div class="stat-value"><?= e(rupiah_total((int) $stat['pendapatan'])) ?></div>
                     <div class="stat-note">Bulan ini</div>
                 </div>
                 </div>
@@ -54,15 +85,13 @@
                 <table class="table table-hover align-middle panel-table" id="tHis">
                 <thead><tr><th scope="col">ID</th><th scope="col">Tanggal</th><th scope="col">Pembeli</th><th scope="col">Menu</th><th scope="col">Total</th><th scope="col">Status</th></tr></thead>
                 <tbody>
-                <tr><td><span class="cell-main">#SB-1035</span></td><td>04 Des 2026</td><td>Putri Ananda</td><td>Spageti × 1</td><td>Rp 12.000</td><td><span class="status ok">Selesai</span></td></tr>
-                <tr><td><span class="cell-main">#SB-1031</span></td><td>03 Des 2026</td><td>Dewi Lestari</td><td>Ayam Goreng × 2</td><td>Gratis</td><td><span class="status ok">Selesai</span></td></tr>
-                <tr><td><span class="cell-main">#SB-1029</span></td><td>02 Des 2026</td><td>Rizky Hamdani</td><td>Nasi Kandar × 1</td><td>Rp 8.000</td><td><span class="status ok">Selesai</span></td></tr>
-                <tr><td><span class="cell-main">#SB-1024</span></td><td>01 Des 2026</td><td>Budi Santoso</td><td>Pizza Slice × 3</td><td>Rp 30.000</td><td><span class="status bad">Dibatalkan</span></td></tr>
-                <tr><td><span class="cell-main">#SB-1018</span></td><td>29 Nov 2026</td><td>Dewi Lestari</td><td>Spageti × 1</td><td>Rp 12.000</td><td><span class="status ok">Selesai</span></td></tr>
+                <?php foreach ($riwayat as $r): [$label, $cls] = status_pesanan($r['status']); ?>
+                <tr><td><span class="cell-main"><?= e(kode_pesanan((int) $r['id'])) ?></span></td><td><?= e(tanggal_id($r['created_at'])) ?></td><td><?= e($r['pembeli']) ?></td><td><?= e($r['menu']) ?> × <?= (int) $r['qty'] ?></td><td><?= e(rupiah((int) $r['total'])) ?></td><td><span class="status <?= e($cls) ?>"><?= e($label) ?></span></td></tr>
+                <?php endforeach; ?>
                 </tbody>
                 </table>
                 </div>
-                <p class="empty-state" id="tHis-empty" hidden>Tidak ada data yang cocok.</p>
+                <p class="empty-state" id="tHis-empty" <?= $riwayat ? 'hidden' : '' ?>><?= $riwayat ? 'Tidak ada data yang cocok.' : 'Belum ada pesanan yang selesai atau dibatalkan.' ?></p>
 
                 </section>
             </main>
