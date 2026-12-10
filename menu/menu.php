@@ -1,6 +1,11 @@
 <?php
-/* Langkah 2: detail menu dari database. Alamat: menu/menu.php?id=... */
+/* Langkah 2 + 3: detail menu dari database, tombol Beli Sekarang mengirim POST ke menu/pesan.php.
+ * Alamat: menu/menu.php?id=... */
 require_once __DIR__ . '/../lib/menu.php';
+
+$user      = current_user();
+$flash     = flash();
+$isPembeli = $user && $user['role'] === 'pembeli';
 
 $id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 $m  = null;
@@ -103,6 +108,10 @@ $judul = $m ? $m['nama'] : 'Menu tidak ditemukan';
                 </ol>
             </nav>
 
+            <?php if ($flash): ?>
+            <div class="alert alert-<?= $flash['type'] === 'success' ? 'success' : 'danger' ?>" role="alert"><?= e($flash['msg']) ?></div>
+            <?php endif; ?>
+
             <?php if (!$m): ?>
             <section class="product">
                 <div class="product-card text-center">
@@ -152,7 +161,19 @@ $judul = $m ? $m['nama'] : 'Menu tidak ditemukan';
                             </div>
 
                             <div class="d-grid gap-2">
-                                <button type="button" class="btn btn-orange btn-lg" id="btnBeli">Beli Sekarang</button>
+                                <?php if ($isPembeli): ?>
+                                <form method="POST" action="pesan.php" class="d-grid gap-2" onsubmit="document.getElementById('btnBeli').disabled = true;">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="menu_id" value="<?= (int) $m['id'] ?>">
+                                    <input type="hidden" name="qty" id="qtyInput" value="1">
+                                    <button type="submit" class="btn btn-orange btn-lg" id="btnBeli">Beli Sekarang</button>
+                                    <p class="small text-muted mb-0">Bayar di tempat saat mengambil. Total dihitung ulang oleh server.</p>
+                                </form>
+                                <?php elseif (!$user): ?>
+                                <a class="btn btn-orange btn-lg" href="../login/login.php">Masuk untuk memesan</a>
+                                <?php else: ?>
+                                <button type="button" class="btn btn-orange btn-lg" disabled>Hanya akun pembeli yang bisa memesan</button>
+                                <?php endif; ?>
                                 <a href="../index.php#menus" class="btn btn-ghost">Kembali ke daftar</a>
                             </div>
                             <?php else: ?>
@@ -204,6 +225,8 @@ $judul = $m ? $m['nama'] : 'Menu tidak ditemukan';
 
             function render() {
                 valueEl.textContent = qty;
+                var qi = document.getElementById('qtyInput');
+                if (qi) { qi.value = qty; }
                 totalEl.textContent = rupiah(price * qty);
                 minus.disabled = qty <= 1;
                 plus.disabled = qty >= maxQty;
