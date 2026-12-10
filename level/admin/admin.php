@@ -1,3 +1,7 @@
+<?php
+require __DIR__ . '/../../config/db.php';
+$user = require_role('admin');   // belum login → ke halaman login; bukan admin → ditolak
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -5,6 +9,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>Dashboard Admin | Sisa Baik</title>
+        <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
 
     <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
     <link rel="stylesheet" href="../../dashboard/dashboard.css">
@@ -14,7 +19,8 @@
 <body data-title="Dashboard Admin">
 
     <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
-    <div class="panel" data-role="admin" data-page="index">
+        <div class="panel" data-role="admin" data-page="index"
+         data-user-name="<?= e($user['nama']) ?>" data-user-sub="<?= e(ucfirst($user['role'])) ?>">
         <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
 
         <div class="panel-main">

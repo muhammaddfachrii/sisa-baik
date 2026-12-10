@@ -1,3 +1,63 @@
+<?php
+/* login/login.php - masuk ke akun */
+require __DIR__ . '/../config/db.php';
+
+/* Halaman tujuan setelah login, per role.
+   Nanti di langkah 4, kalau halaman panel sudah jadi .php, cukup ubah di sini. */
+const PANEL = [
+        'admin'   => '/level/admin/admin.php',
+    'donatur' => '/level/donatur/donatur.html',
+    'pembeli' => '/level/pembeli/pembeli.html',
+];
+
+function ke_panel(string $role): void
+{
+    header('Location: ' . BASE_URL . (PANEL[$role] ?? '/index.php'));
+    exit;
+}
+
+/* Sudah login? Langsung ke panelnya */
+$user = current_user();
+if ($user !== null) {
+    ke_panel($user['role']);
+}
+
+$error    = '';
+$username = '';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
+
+    $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+    $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
+
+    if ($username === '' || $password === '') {
+        $error = 'Username dan password wajib diisi.';
+    } else {
+        $st = db()->prepare('SELECT id, password, role, status FROM users WHERE username = ?');
+        $st->execute([$username]);
+        $row = $st->fetch();
+
+        /* Pesan dibuat sama, supaya orang tidak bisa menebak username mana yang ada */
+        if (!$row || !password_verify($password, $row['password'])) {
+            $error = 'Username atau password salah.';
+        } elseif ($row['status'] === 'menunggu') {
+            $error = 'Akun donatur kamu masih menunggu verifikasi admin.';
+        } elseif ($row['status'] === 'ditolak') {
+            $error = 'Pendaftaran akun ini ditolak admin.';
+        } elseif ($row['status'] === 'blokir') {
+            $error = 'Akun ini diblokir. Hubungi admin Sisa Baik.';
+        } else {
+            /* Berhasil: buat ID sesi baru, lalu simpan siapa yang login */
+            session_regenerate_id(true);
+            $_SESSION['user_id'] = (int) $row['id'];
+            ke_panel($row['role']);
+        }
+    }
+}
+
+$flash = flash();
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -46,11 +106,22 @@
                 </div>
 
                 <div class="auth-card">
+
+                    <?php if ($flash): ?>
+                        <div class="alert alert-<?= e($flash['type']) ?>" role="alert"><?= e($flash['msg']) ?></div>
+                    <?php endif; ?>
+
+                    <?php if ($error !== ''): ?>
+                        <div class="alert alert-danger" role="alert"><?= e($error) ?></div>
+                    <?php endif; ?>
+
                     <form action="login.php" method="POST" novalidate>
+                        <?= csrf_field() ?>
 
                         <div class="field">
                             <label for="username" class="form-label">Username</label>
                             <input type="text" class="form-control" id="username" name="username"
+                                   value="<?= e($username) ?>"
                                    autocomplete="username" placeholder="Masukkan username" required autofocus>
                         </div>
 
@@ -67,7 +138,7 @@
                         <button type="submit" class="btn btn-orange w-100">Masuk</button>
 
                         <div class="auth-links">
-                            <p>Belum punya akun? <a href="#">Daftar di sini</a></p>
+                            <p>Belum punya akun? <a href="register.php">Daftar di sini</a></p>
                             <p>Lupa password? <a href="#">Reset password</a></p>
                         </div>
 

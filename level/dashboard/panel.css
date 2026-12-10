@@ -636,3 +636,15 @@
     font-size: .88rem;
 }
 .panel-toast.bad { border-left-color: var(--sb-red); }
+
+
+/* ---------- Tombol Keluar (form POST) ---------- */
+.logout-form { margin: 0; }
+:where(.logout-form) .side-link {
+    width: 100%;
+    border: 0;
+    background: none;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
