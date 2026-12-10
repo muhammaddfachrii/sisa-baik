@@ -101,7 +101,15 @@
         d.textContent = s == null ? '' : String(s);
         return d.innerHTML;
     }
+    /* ---------- Logout (form POST + token CSRF) ---------- */
+    var CSRF = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
+    var LOGOUT_URL = '../../login/logout.php';
 
+    function logoutForm(cls, inner) {
+        return '<form method="post" action="' + LOGOUT_URL + '" class="logout-form">' +
+            '<input type="hidden" name="csrf" value="' + esc(CSRF) + '">' +
+            '<button type="submit" class="' + cls + '">' + inner + '</button></form>';
+    }
     /* ---------- Shell (sidebar + topbar) ---------- */
     function renderShell(panel) {
         var role = panel.dataset.role;
@@ -132,8 +140,9 @@
                 (it.badge ? '<span class="side-badge">' + esc(it.badge) + '</span>' : '') + '</a>';
         });
 
-        html += '</nav><div class="side-foot"><a class="side-link" href="../login/login.html">' +
-            svg('logout') + '<span>Keluar</span></a></div></div></div>';
+               html += '</nav><div class="side-foot">' +
+            logoutForm('side-link', svg('logout') + '<span>Keluar</span>') +
+            '</div></div></div>';
         side.innerHTML = html;
 
         var u = cfg.user;
@@ -150,7 +159,7 @@
             '<li><a class="dropdown-item" href="' + cfg.profile + '">' + (role === 'admin' ? 'Pengaturan' : 'Profil saya') + '</a></li>' +
             '<li><a class="dropdown-item" href="../../index.html">Lihat situs</a></li>' +
             '<li><hr class="dropdown-divider"></li>' +
-            '<li><a class="dropdown-item" href="../../index.html">Keluar</a></li>' +
+                       '<li>' + logoutForm('dropdown-item', 'Keluar') + '</li>' +
             '</ul></div>';
     }
 
