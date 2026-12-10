@@ -73,7 +73,7 @@
                 { key: 'listings', label: 'Menu Saya', href: 'listings.php', icon: 'box' },
                 { key: 'listing-form', label: 'Tambah Menu', href: 'listing-form.php', icon: 'plus' },
                 { group: 'Pesanan' },
-                { key: 'orders', label: 'Pesanan Masuk', href: 'orders.html', icon: 'clipboard', badge: '3' },
+                { key: 'orders', label: 'Pesanan Masuk', href: 'orders.php', icon: 'clipboard', badge: '3' },
                 { key: 'history', label: 'Riwayat', href: 'history.html', icon: 'clock' },
                 { group: 'Akun' },
                 { key: 'profile', label: 'Profil Toko', href: 'profile.html', icon: 'store' }
