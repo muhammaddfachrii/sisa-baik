@@ -172,7 +172,17 @@
             '<span class="user-meta d-none d-sm-flex"><strong>' + esc(name) + '</strong><small>' + esc(sub) + '</small></span></button>' +
             '<ul class="dropdown-menu dropdown-menu-end">' +
             '<li><a class="dropdown-item" href="' + cfg.profile + '">' + (role === 'admin' ? 'Pengaturan' : 'Profil saya') + '</a></li>' +
-            '<li><a class="dropdown-item" href="' + home + '">Lihat situs</a></li>' +
+            '<li><a class="dropdown-item" href="' + home + '">Lihat situs</a></li>' +             '<li><hr class="dropdown-divider"></li>' +
+            '<li><a class="dropdown-item js-logout" href="#">Keluar</a></li>' +
+            '</ul></div>';
+
+        document.querySelectorAll('.js-logout').forEach(function (a) {
+            a.addEventListener('click', function (e) {
+                e.preventDefault();
+                logoutForm();
+            });
+        });
+    }
 
     /* ---------- Toast & confirm modal ---------- */
     var toastWrap;
