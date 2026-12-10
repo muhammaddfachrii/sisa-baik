@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Favorit | Sisa Baik</title>
+
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../../dashboard/dashboard.css">
+    <link rel="stylesheet" href="../dashboard/panel.css">
+</head>
+
+<body data-title="Favorit">
+    <a class="skip-link" href="#konten">Lewati ke konten</a>
+
+    <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
+    <div class="panel" data-role="pembeli" data-page="favorites">
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
+
+        <div class="panel-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="panel-content" id="konten">
+                <div class="page-head">
+                    <div>
+                        <p>Menu yang kamu simpan untuk nanti.</p>
+                    </div>
+                    <div class="page-actions"></div>
+                </div>
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+                <div class="col" data-removable>
+                    <article class="card food-card h-100 position-relative">
+                        <button type="button" class="fav-remove" data-action="remove" data-confirm="Hapus dari favorit?" data-toast="Dihapus dari favorit." aria-label="Hapus dari favorit"><span data-icon="heart" data-size="18"></span></button>
+                        <div class="card-img-wrap">
+                            <img src="../img/nasikandar.jpg" class="card-img-top" alt="Nasi Kandar" loading="lazy">
+                            <span class="price-tag">Rp 8.000</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Nasi Kandar</h3>
+                            <div class="card-meta"><span>Warung Kandar Medan</span><span class="dot">·</span><span>1,1 km</span></div>
+                        </div>
+                        <a class="stretched-link" href="../menu/menu.html" aria-label="Lihat detail Nasi Kandar"></a>
+                    </article>
+                </div><div class="col" data-removable>
+                    <article class="card food-card h-100 position-relative">
+                        <button type="button" class="fav-remove" data-action="remove" data-confirm="Hapus dari favorit?" data-toast="Dihapus dari favorit." aria-label="Hapus dari favorit"><span data-icon="heart" data-size="18"></span></button>
+                        <div class="card-img-wrap">
+                            <img src="../img/ayam.jpg" class="card-img-top" alt="Ayam Goreng" loading="lazy">
+                            <span class="price-tag free">Gratis</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Ayam Goreng</h3>
+                            <div class="card-meta"><span>Geprek 77</span><span class="dot">·</span><span>0,8 km</span></div>
+                        </div>
+                        <a class="stretched-link" href="../menu/menu.html" aria-label="Lihat detail Ayam Goreng"></a>
+                    </article>
+                </div><div class="col" data-removable>
+                    <article class="card food-card h-100 position-relative">
+                        <button type="button" class="fav-remove" data-action="remove" data-confirm="Hapus dari favorit?" data-toast="Dihapus dari favorit." aria-label="Hapus dari favorit"><span data-icon="heart" data-size="18"></span></button>
+                        <div class="card-img-wrap">
+                            <img src="../img/spagetti.jpg" class="card-img-top" alt="Spageti" loading="lazy">
+                            <span class="price-tag">Rp 12.000</span>
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">Spageti</h3>
+                            <div class="card-meta"><span>Kedai Teduh</span><span class="dot">·</span><span>1,6 km</span></div>
+                        </div>
+                        <a class="stretched-link" href="../menu/menu.html" aria-label="Lihat detail Spageti"></a>
+                    </article>
+                </div>
+                </div><p class="empty-state" id="emptyFav" hidden>Belum ada favorit. Jelajahi menu di <a href="../index.html#menus">halaman utama</a>.</p>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="../dashboard/panel.js"></script>
+</body>
+</html>

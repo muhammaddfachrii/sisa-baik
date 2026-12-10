@@ -1,0 +1,130 @@
+/* ==========================================================================
+   Sisa Baik - login.css
+   Only login-specific layout. Colors, fonts, buttons, navbar and footer
+   come from dashboard.css, so this page matches the rest of the site.
+   Load order: bootstrap.css -> dashboard.css -> login.css
+   ========================================================================== */
+
+/* Sticky footer: page fills the screen, footer stays at the bottom */
+body {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+}
+.auth-page { flex: 1; }
+
+/* Simple navbar variant (brand + back link) */
+.nav-back {
+    color: var(--sb-muted);
+    font-size: .9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color .2s;
+}
+.nav-back:hover { color: var(--sb-orange-dark); }
+
+/* ---------- Layout ---------- */
+.auth-page {
+    display: flex;
+    align-items: center;
+    padding: 2.5rem 0 3.5rem;
+}
+
+.auth-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+@media (min-width: 992px) {
+    .auth-wrap {
+        grid-template-columns: 1fr 420px;
+        gap: 4rem;
+    }
+}
+
+/* ---------- Intro text ---------- */
+.auth-intro h1 {
+    margin-bottom: .75rem;
+    font-size: clamp(1.9rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.03em;
+}
+.auth-intro p {
+    max-width: 38ch;
+    margin: 0;
+    color: var(--sb-muted);
+    line-height: 1.75;
+}
+
+/* ---------- Card ---------- */
+.auth-card {
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    border: 1px solid var(--sb-line);
+    border-radius: var(--sb-radius-lg);
+    background: var(--sb-surface);
+    box-shadow: var(--sb-shadow);
+}
+
+/* ---------- Form ---------- */
+.field { margin-bottom: 1.1rem; }
+
+.auth-card .form-label {
+    margin-bottom: .4rem;
+    font-size: .88rem;
+    font-weight: 600;
+}
+
+.auth-card .form-control {
+    padding: .7rem .95rem;
+    border-color: var(--sb-line);
+    border-radius: 12px;
+    background: var(--sb-cream);
+    font-size: .95rem;
+}
+.auth-card .form-control::placeholder { color: var(--sb-muted); opacity: .7; }
+.auth-card .form-control:focus {
+    border-color: var(--sb-orange);
+    background: var(--sb-surface);
+    box-shadow: var(--sb-focus);
+}
+
+/* Show / hide password */
+.password-box { position: relative; }
+.password-box .form-control { padding-right: 6.2rem; }
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: .5rem;
+    transform: translateY(-50%);
+    padding: .3rem .7rem;
+    border: 0;
+    border-radius: 50rem;
+    background: transparent;
+    color: var(--sb-orange-dark);
+    font-size: .8rem;
+    font-weight: 600;
+    transition: background-color .2s;
+}
+.password-toggle:hover { background: var(--sb-orange-soft); }
+.password-toggle:focus-visible { outline: 0; box-shadow: var(--sb-focus); }
+
+/* Submit button spacing (style comes from .btn-orange in dashboard.css) */
+.auth-card .btn-orange { margin-top: .4rem; }
+
+/* Helper links */
+.auth-links {
+    margin-top: 1.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--sb-line);
+    text-align: center;
+    font-size: .88rem;
+}
+.auth-links p { margin: 0 0 .4rem; color: var(--sb-muted); }
+.auth-links p:last-child { margin-bottom: 0; }
+.auth-links a { font-weight: 600; text-decoration: none; }
+.auth-links a:hover { text-decoration: underline; }

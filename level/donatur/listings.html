@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Menu Saya | Sisa Baik</title>
+
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../../dashboard/dashboard.css">
+    <link rel="stylesheet" href="../dashboard/panel.css">
+</head>
+
+<body data-title="Menu Saya">
+
+    <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
+    <div class="panel" data-role="donatur" data-page="listings">
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
+
+        <div class="panel-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="panel-content" id="konten">
+                <div class="page-head">
+                    <div>
+                        <p>Kelola menu yang Anda bagikan.</p>
+                    </div>
+                    <div class="page-actions"><a class="btn btn-orange btn-sm" href="listing-form.html">Tambah menu</a></div>
+                </div>
+                <section class="panel-card flush ">
+                    <div class="panel-card-head"><h2>Menu saya</h2></div>
+                <div class="toolbar">
+                    <label class="search-box"><span class="visually-hidden">Cari</span><span data-icon="search" data-size="16"></span><input type="search" class="form-control" placeholder="Cari menu…" data-search="tMy"></label>
+                </div>
+                <div class="toolbar"><div class="chips" role="group" aria-label="Filter status"><button type="button" class="chip active" data-chip-table="tMy" data-col="4" data-value="">Semua</button><button type="button" class="chip" data-chip-table="tMy" data-col="4" data-value="Aktif">Aktif</button><button type="button" class="chip" data-chip-table="tMy" data-col="4" data-value="Habis">Habis</button></div></div>
+                <div class="table-wrap">
+                <table class="table table-hover align-middle panel-table" id="tMy">
+                <thead><tr><th scope="col">Menu</th><th scope="col">Kategori</th><th scope="col">Harga</th><th scope="col">Stok</th><th scope="col">Status</th><th scope="col" class="no-export text-end">Aksi</th></tr></thead>
+                <tbody>
+                <tr><td><div class="cell-flex"><img class="thumb" src="../img/ayam.jpg" alt="" loading="lazy"><div><div class="cell-main">Ayam Goreng</div><div class="cell-sub">Ambil 16.00–18.00</div></div></div></td><td>Makanan</td><td>Gratis</td><td>6</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><a class="btn btn-ghost btn-sm" href="listing-form.html">Ubah</a><button type="button" class="btn btn-sm btn-soft" data-action="status" data-status="Habis" data-cls="mute" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;}">Tandai habis</button><button type="button" class="btn btn-sm btn-danger-soft" data-action="remove" data-confirm="Hapus menu Ayam Goreng?" data-danger="true" data-toast="Menu dihapus.">Hapus</button></div></td></tr>
+                <tr><td><div class="cell-flex"><img class="thumb" src="../img/nasikandar.jpg" alt="" loading="lazy"><div><div class="cell-main">Nasi Kandar</div><div class="cell-sub">Ambil 17.00–19.00</div></div></div></td><td>Makanan</td><td>Rp 8.000</td><td>4</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><a class="btn btn-ghost btn-sm" href="listing-form.html">Ubah</a><button type="button" class="btn btn-sm btn-soft" data-action="status" data-status="Habis" data-cls="mute" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;}">Tandai habis</button><button type="button" class="btn btn-sm btn-danger-soft" data-action="remove" data-confirm="Hapus menu Nasi Kandar?" data-danger="true" data-toast="Menu dihapus.">Hapus</button></div></td></tr>
+                <tr><td><div class="cell-flex"><img class="thumb" src="../img/spagetti.jpg" alt="" loading="lazy"><div><div class="cell-main">Spageti</div><div class="cell-sub">Ambil 15.00–17.00</div></div></div></td><td>Makanan</td><td>Rp 12.000</td><td>0</td><td><span class="status mute">Habis</span></td><td><div class="actions"><a class="btn btn-ghost btn-sm" href="listing-form.html">Ubah</a><button type="button" class="btn btn-sm btn-soft" data-action="status" data-status="Aktif" data-cls="ok" data-alt="{&quot;label&quot;: &quot;Tandai habis&quot;, &quot;status&quot;: &quot;Habis&quot;, &quot;cls&quot;: &quot;mute&quot;}">Aktifkan</button><button type="button" class="btn btn-sm btn-danger-soft" data-action="remove" data-confirm="Hapus menu Spageti?" data-danger="true" data-toast="Menu dihapus.">Hapus</button></div></td></tr>
+                <tr><td><div class="cell-flex"><img class="thumb" src="../img/pizza.jpg" alt="" loading="lazy"><div><div class="cell-main">Pizza Slice</div><div class="cell-sub">Ambil 18.00–20.00</div></div></div></td><td>Makanan</td><td>Rp 10.000</td><td>8</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><a class="btn btn-ghost btn-sm" href="listing-form.html">Ubah</a><button type="button" class="btn btn-sm btn-soft" data-action="status" data-status="Habis" data-cls="mute" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;}">Tandai habis</button><button type="button" class="btn btn-sm btn-danger-soft" data-action="remove" data-confirm="Hapus menu Pizza Slice?" data-danger="true" data-toast="Menu dihapus.">Hapus</button></div></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <p class="empty-state" id="tMy-empty" hidden>Tidak ada data yang cocok.</p>
+
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="../dashboard/panel.js"></script>
+</body>
+</html>

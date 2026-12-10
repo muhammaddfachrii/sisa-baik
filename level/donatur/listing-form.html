@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Tambah Menu | Sisa Baik</title>
+
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../../dashboard/dashboard.css">
+    <link rel="stylesheet" href="../dashboard/panel.css">
+</head>
+
+<body data-title="Tambah Menu">
+    
+    <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
+    <div class="panel" data-role="donatur" data-page="listing-form">
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
+
+        <div class="panel-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="panel-content" id="konten">
+                <div class="page-head">
+                    <div>
+                        <p>Isi detail menu surplus yang ingin dibagikan.</p>
+                    </div>
+                    <div class="page-actions"></div>
+                </div>
+                <section class="panel-card ">
+                    <div class="panel-card-head"><h2>Detail menu</h2></div>
+                <form data-demo="Menu disimpan (mode demo, belum terhubung ke server)." data-redirect="listings.html" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-7">
+                            <div class="field"><label class="form-label" for="name">Nama menu</label><input type="text" class="form-control" id="name" name="name" value="" placeholder="mis. Nasi Kandar" required ></div>
+                            <div class="field"><label class="form-label" for="category">Kategori</label><select class="form-select" id="category" name="category"><option>Makanan</option><option>Minuman</option><option>Camilan</option><option>Paketan</option></select></div>
+                            <div class="field"><label class="form-label" for="desc">Keterangan</label>
+                            <textarea class="form-control" id="desc" name="desc" rows="4" required placeholder="Isi menu, kondisi, dan alasan surplus"></textarea>
+                            <div class="form-text">Jelaskan dengan jujur agar pembeli tahu kondisi makanan.</div></div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="field"><label class="form-label" for="price">Harga (Rp)</label><input type="number" class="form-control" id="price" name="price" value="8000" placeholder="" required min="0" step="500" id="price"></div>
+                            <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" role="switch" id="free" data-toggle-disable="#price"><label class="form-check-label" for="free">Gratis (donasi penuh)</label></div>
+                            <div class="field"><label class="form-label" for="qty">Jumlah porsi</label><input type="number" class="form-control" id="qty" name="qty" value="5" placeholder="" required min="1" max="200"></div>
+                            <div class="field"><label class="form-label" for="from">Ambil mulai</label><input type="time" class="form-control" id="from" name="from" value="16:00" placeholder="" required ></div>
+                            <div class="field"><label class="form-label" for="until">Ambil sampai</label><input type="time" class="form-control" id="until" name="until" value="18:00" placeholder="" required ><div class="form-text">Makanan yang tidak diambil akan hilang dari daftar.</div></div>
+                        </div>
+                    </div>
+                    <div class="field"><span class="form-label d-block">Foto menu</span>
+                        <div class="upload"><img id="pv" src="../img/nasikandar.jpg" alt="Pratinjau foto">
+                        <div><input class="form-control" type="file" accept="image/*" data-preview="#pv" aria-label="Unggah foto"><div class="form-text">JPG atau PNG, maksimal 2 MB.</div></div></div>
+                    </div>
+                    <div class="form-actions"><button type="submit" class="btn btn-orange">Simpan menu</button><a class="btn btn-ghost" href="listings.html">Batal</a></div>
+                </form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="../dashboard/panel.js"></script>
+</body>
+</html>

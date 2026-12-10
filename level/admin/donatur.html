@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Verifikasi Donatur | Sisa Baik</title>
+
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../../dashboard/dashboard.css">
+    <link rel="stylesheet" href="../dashboard/panel.css">
+</head>
+
+<body data-title="Verifikasi Donatur">
+
+    <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
+    <div class="panel" data-role="admin" data-page="donatur">
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
+
+        <div class="panel-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="panel-content" id="konten">
+                <div class="page-head">
+                    <div>
+                        <p>Tinjau pendaftaran donatur sebelum mereka boleh membagikan makanan.</p>
+                    </div>
+                    <div class="page-actions"></div>
+                </div>
+                <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Menunggu</span><span class="stat-icon" data-icon="clock" data-size="18"></span></div>
+                    <div class="stat-value">3</div>
+                    <div class="stat-note">Perlu ditinjau</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Terverifikasi</span><span class="stat-icon" data-icon="shield" data-size="18"></span></div>
+                    <div class="stat-value">86</div>
+                    <div class="stat-note">Donatur aktif</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-top"><span class="stat-label">Ditolak bulan ini</span><span class="stat-icon" data-icon="x" data-size="18"></span></div>
+                    <div class="stat-value">2</div>
+                    <div class="stat-note">Data tidak lengkap</div>
+                </div>
+                </div>
+                <section class="panel-card flush ">
+                    <div class="panel-card-head"><h2>Pendaftaran donatur</h2></div>
+                <div class="toolbar">
+                    <label class="search-box"><span class="visually-hidden">Cari</span><span data-icon="search" data-size="16"></span><input type="search" class="form-control" placeholder="Cari nama atau alamat…" data-search="tDon"></label>
+                </div>
+                <div class="toolbar"><div class="chips" role="group" aria-label="Filter status"><button type="button" class="chip active" data-chip-table="tDon" data-col="3" data-value="">Semua</button><button type="button" class="chip" data-chip-table="tDon" data-col="3" data-value="Menunggu">Menunggu</button><button type="button" class="chip" data-chip-table="tDon" data-col="3" data-value="Terverifikasi">Terverifikasi</button><button type="button" class="chip" data-chip-table="tDon" data-col="3" data-value="Ditolak">Ditolak</button></div></div>
+                <div class="table-wrap">
+                <table class="table table-hover align-middle panel-table" id="tDon">
+                <thead><tr><th scope="col">Donatur</th><th scope="col">Jenis usaha</th><th scope="col">Mendaftar</th><th scope="col">Status</th><th scope="col" class="no-export text-end">Aksi</th></tr></thead>
+                <tbody>
+                <tr><td><div class="cell-main">Kedai Teduh</div><div class="cell-sub">Jl. Setia Budi No. 12, Medan</div></td><td>Kafe</td><td>07 Des 2026</td><td><span class="status warn">Menunggu</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-orange" data-action="status" data-status="Terverifikasi" data-cls="ok" data-lock="true" data-confirm="Setujui Kedai Teduh sebagai donatur?" data-toast="Kedai Teduh terverifikasi.">Setujui</button><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Ditolak" data-cls="bad" data-lock="true" data-confirm="Tolak pendaftaran Kedai Teduh?" data-danger="true" data-toast="Pendaftaran Kedai Teduh ditolak.">Tolak</button></div></td></tr>
+                <tr><td><div class="cell-main">Pizza Nusantara</div><div class="cell-sub">Jl. Gatot Subroto No. 88, Medan</div></td><td>Restoran</td><td>06 Des 2026</td><td><span class="status warn">Menunggu</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-orange" data-action="status" data-status="Terverifikasi" data-cls="ok" data-lock="true" data-confirm="Setujui Pizza Nusantara sebagai donatur?" data-toast="Pizza Nusantara terverifikasi.">Setujui</button><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Ditolak" data-cls="bad" data-lock="true" data-confirm="Tolak pendaftaran Pizza Nusantara?" data-danger="true" data-toast="Pendaftaran Pizza Nusantara ditolak.">Tolak</button></div></td></tr>
+                <tr><td><div class="cell-main">Bakery Pagi</div><div class="cell-sub">Jl. Dr. Mansur No. 3, Medan</div></td><td>Toko roti</td><td>05 Des 2026</td><td><span class="status warn">Menunggu</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-orange" data-action="status" data-status="Terverifikasi" data-cls="ok" data-lock="true" data-confirm="Setujui Bakery Pagi sebagai donatur?" data-toast="Bakery Pagi terverifikasi.">Setujui</button><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Ditolak" data-cls="bad" data-lock="true" data-confirm="Tolak pendaftaran Bakery Pagi?" data-danger="true" data-toast="Pendaftaran Bakery Pagi ditolak.">Tolak</button></div></td></tr>
+                <tr><td><div class="cell-main">Geprek 77</div><div class="cell-sub">Jl. Sei Batang Hari No. 7, Medan</div></td><td>Warung</td><td>02 Okt 2026</td><td><span class="status ok">Terverifikasi</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Ditolak" data-cls="bad" data-lock="true" data-confirm="Cabut verifikasi Geprek 77? Menu mereka akan disembunyikan." data-danger="true">Cabut</button></div></td></tr>
+                <tr><td><div class="cell-main">Toko Roti Sari</div><div class="cell-sub">Jl. Pancing No. 21, Medan</div></td><td>Toko roti</td><td>15 Sep 2026</td><td><span class="status ok">Terverifikasi</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Ditolak" data-cls="bad" data-lock="true" data-confirm="Cabut verifikasi Toko Roti Sari? Menu mereka akan disembunyikan." data-danger="true">Cabut</button></div></td></tr>
+                <tr><td><div class="cell-main">Warung Kandar Medan</div><div class="cell-sub">Jl. Ring Road No. 45, Medan</div></td><td>Warung</td><td>28 Agu 2026</td><td><span class="status ok">Terverifikasi</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Ditolak" data-cls="bad" data-lock="true" data-confirm="Cabut verifikasi Warung Kandar Medan? Menu mereka akan disembunyikan." data-danger="true">Cabut</button></div></td></tr>
+                <tr><td><div class="cell-main">Dapur Gelap</div><div class="cell-sub">Alamat tidak lengkap</div></td><td>Lainnya</td><td>30 Nov 2026</td><td><span class="status bad">Ditolak</span></td><td><div class="actions"><span class="cell-sub">—</span></div></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <p class="empty-state" id="tDon-empty" hidden>Tidak ada data yang cocok.</p>
+
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="../dashboard/panel.js"></script>
+</body>
+</html>

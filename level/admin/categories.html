@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Kategori | Sisa Baik</title>
+
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../../dashboard/dashboard.css">
+    <link rel="stylesheet" href="../dashboard/panel.css">
+
+</head>
+
+<body data-title="Kategori">
+
+    <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
+    <div class="panel" data-role="admin" data-page="categories">
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
+
+        <div class="panel-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="panel-content" id="konten">
+                <div class="page-head">
+                    <div>
+                        <p>Atur kategori yang muncul pada filter di halaman utama.</p>
+                    </div>
+                    <div class="page-actions"></div>
+                </div>
+                <div class="grid-2">
+                <section class="panel-card flush ">
+                    <div class="panel-card-head"><h2>Daftar kategori</h2></div>
+                <div class="table-wrap">
+                <table class="table table-hover align-middle panel-table" id="tCat">
+                <thead><tr><th scope="col">Kategori</th><th scope="col">Deskripsi</th><th scope="col">Menu</th><th scope="col">Status</th><th scope="col" class="no-export text-end">Aksi</th></tr></thead>
+                <tbody>
+                <tr><td><span class="cell-main">Makanan</span></td><td>Nasi, lauk, dan makanan berat</td><td>48</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="remove" data-confirm="Hapus kategori Makanan?" data-danger="true" data-toast="Kategori dihapus.">Hapus</button></div></td></tr>
+                <tr><td><span class="cell-main">Minuman</span></td><td>Teh, kopi, jus, dan sejenisnya</td><td>21</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="remove" data-confirm="Hapus kategori Minuman?" data-danger="true" data-toast="Kategori dihapus.">Hapus</button></div></td></tr>
+                <tr><td><span class="cell-main">Camilan</span></td><td>Roti, kue, gorengan</td><td>33</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="remove" data-confirm="Hapus kategori Camilan?" data-danger="true" data-toast="Kategori dihapus.">Hapus</button></div></td></tr>
+                <tr><td><span class="cell-main">Paketan</span></td><td>Paket hemat beberapa menu</td><td>9</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="remove" data-confirm="Hapus kategori Paketan?" data-danger="true" data-toast="Kategori dihapus.">Hapus</button></div></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <p class="empty-state" id="tCat-empty" hidden>Tidak ada data yang cocok.</p>
+
+                </section>
+                <section class="panel-card ">
+                    <div class="panel-card-head"><h2>Tambah kategori</h2></div>
+                <form data-demo="Kategori ditambahkan (mode demo)." novalidate>
+                    <div class="field"><label class="form-label" for="cat_name">Nama kategori</label><input type="text" class="form-control" id="cat_name" name="cat_name" value="" placeholder="mis. Sarapan" required ></div>
+                    <div class="field"><label class="form-label" for="cat_desc">Deskripsi</label><textarea class="form-control" id="cat_desc" name="cat_desc" rows="3" placeholder="Penjelasan singkat"></textarea></div>
+                    <div class="form-actions"><button type="submit" class="btn btn-orange">Tambah kategori</button></div>
+                </form>
+                </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="../dashboard/panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Pengaturan | Sisa Baik</title>
+
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../../dashboard/dashboard.css">
+    <link rel="stylesheet" href="../dashboard/panel.css">
+</head>
+
+<body data-title="Pengaturan">
+
+    <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
+    <div class="panel" data-role="admin" data-page="settings">
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
+
+        <div class="panel-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="panel-content" id="konten">
+                <div class="page-head">
+                    <div>
+                        <p>Pengaturan umum platform dan akun admin.</p>
+                    </div>
+                    <div class="page-actions"></div>
+                </div>
+                <div class="grid-2 equal">
+                <section class="panel-card ">
+                    <div class="panel-card-head"><h2>Umum</h2></div>
+                <form data-demo="Pengaturan disimpan (mode demo, belum terhubung ke server)." novalidate>
+                    <div class="field"><label class="form-label" for="site_name">Nama platform</label><input type="text" class="form-control" id="site_name" name="site_name" value="Sisa Baik" placeholder="" required ></div>
+                    <div class="field"><label class="form-label" for="site_mail">Email kontak</label><input type="email" class="form-control" id="site_mail" name="site_mail" value="halo@sisabaik.id" placeholder="" required ></div>
+                    <div class="field"><label class="form-label" for="pickup_limit">Batas jam ambil (jam setelah pesan)</label><input type="number" class="form-control" id="pickup_limit" name="pickup_limit" value="3" placeholder="" min="1" max="24"><div class="form-text">Pesanan otomatis dibatalkan jika tidak diambil.</div></div>
+                    <div class="form-actions"><button type="submit" class="btn btn-orange">Simpan</button></div>
+                </form>
+                </section>
+                <section class="panel-card ">
+                    <div class="panel-card-head"><h2>Preferensi</h2></div>
+                <form data-demo="Preferensi disimpan." novalidate>
+                    <div class="switch-row"><div><strong>Verifikasi donatur wajib</strong><span>Donatur baru harus disetujui admin sebelum menayangkan menu.</span></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="sw1" name="sw1" aria-label="Verifikasi donatur wajib" checked></div></div>
+                    <div class="switch-row"><div><strong>Email pesanan baru</strong><span>Kirim ringkasan pesanan harian ke admin.</span></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="sw2" name="sw2" aria-label="Email pesanan baru" checked></div></div>
+                    <div class="switch-row"><div><strong>Mode pemeliharaan</strong><span>Tampilkan halaman perawatan kepada pengunjung.</span></div>
+                <div class="form-check form-switch"><input class="form-check-input" type="checkbox" role="switch" id="sw3" name="sw3" aria-label="Mode pemeliharaan"></div></div>
+                    <div class="form-actions mt-3"><button type="submit" class="btn btn-orange">Simpan</button></div>
+                </form>
+                </section>
+                </div>
+                <div class="grid-2 equal">
+                <section class="panel-card ">
+                    <div class="panel-card-head"><h2>Ganti password</h2></div>
+                <form data-demo="Password diperbarui (mode demo)." novalidate>
+                    <div class="field"><label class="form-label" for="password_old">Password saat ini</label><input type="password" class="form-control" id="password_old" name="password_old" value="" placeholder="" required ></div>
+                    <div class="field"><label class="form-label" for="password_new">Password baru</label><input type="password" class="form-control" id="password_new" name="password_new" value="" placeholder="" required minlength="8"><div class="form-text">Minimal 8 karakter.</div></div>
+                    <div class="field"><label class="form-label" for="password_confirm">Ulangi password baru</label><input type="password" class="form-control" id="password_confirm" name="password_confirm" value="" placeholder="" required ></div>
+                    <div class="form-actions"><button type="submit" class="btn btn-orange">Ganti password</button></div>
+                </form>
+                </section>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="../dashboard/panel.js"></script>
+</body>
+</html>

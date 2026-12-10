@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Pengguna | Sisa Baik</title>
+
+    <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
+    <link rel="stylesheet" href="../../dashboard/dashboard.css">
+    <link rel="stylesheet" href="../dashboard/panel.css">
+</head>
+
+<body data-title="Pengguna">
+
+    <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
+    <div class="panel" data-role="admin" data-page="users">
+        <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
+
+        <div class="panel-main">
+            <header class="topbar" id="topbar"></header>
+
+            <main class="panel-content" id="konten">
+                <div class="page-head">
+                    <div>
+                        <p>Kelola akun pembeli, donatur, dan admin.</p>
+                    </div>
+                    <div class="page-actions"><button type="button" class="btn btn-ghost btn-sm" data-export="tUsers" data-file="pengguna-sisa-baik.csv">Ekspor CSV</button></div>
+                </div>
+                <section class="panel-card flush ">
+                    <div class="panel-card-head"><h2>Semua pengguna</h2></div>
+                <div class="toolbar">
+                    <label class="search-box"><span class="visually-hidden">Cari</span><span data-icon="search" data-size="16"></span><input type="search" class="form-control" placeholder="Cari nama atau email…" data-search="tUsers"></label>
+                    <select class="form-select" data-filter-table="tUsers" data-col="1" aria-label="Semua peran"><option value="">Semua peran</option><option>Admin</option><option>Donatur</option><option>Pembeli</option></select>
+                </div>
+                <div class="toolbar"><div class="chips" role="group" aria-label="Filter status"><button type="button" class="chip active" data-chip-table="tUsers" data-col="3" data-value="">Semua</button><button type="button" class="chip" data-chip-table="tUsers" data-col="3" data-value="Aktif">Aktif</button><button type="button" class="chip" data-chip-table="tUsers" data-col="3" data-value="Diblokir">Diblokir</button></div></div>
+                <div class="table-wrap">
+                <table class="table table-hover align-middle panel-table" id="tUsers">
+                <thead><tr><th scope="col">Pengguna</th><th scope="col">Peran</th><th scope="col">Bergabung</th><th scope="col">Status</th><th scope="col" class="no-export text-end">Aksi</th></tr></thead>
+                <tbody>
+                <tr><td><div class="cell-flex"><span class="avatar">DL</span><div><div class="cell-main">Dewi Lestari</div><div class="cell-sub">dewi@mail.com</div></div></div></td><td><span class="status mute">Pembeli</span></td><td>12 Nov 2026</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Diblokir" data-cls="bad" data-confirm="Blokir akun Dewi Lestari? Pengguna tidak dapat masuk lagi." data-danger="true" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;, &quot;btn&quot;: &quot;btn-soft&quot;}" data-toast="Akun Dewi Lestari diperbarui (mode demo).">Blokir</button></div></td></tr>
+                <tr><td><div class="cell-flex"><span class="avatar">G7</span><div><div class="cell-main">Geprek 77</div><div class="cell-sub">geprek77@mail.com</div></div></div></td><td><span class="status ok">Donatur</span></td><td>02 Okt 2026</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Diblokir" data-cls="bad" data-confirm="Blokir akun Geprek 77? Pengguna tidak dapat masuk lagi." data-danger="true" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;, &quot;btn&quot;: &quot;btn-soft&quot;}" data-toast="Akun Geprek 77 diperbarui (mode demo).">Blokir</button></div></td></tr>
+                <tr><td><div class="cell-flex"><span class="avatar">RH</span><div><div class="cell-main">Rizky Hamdani</div><div class="cell-sub">rizky.h@mail.com</div></div></div></td><td><span class="status mute">Pembeli</span></td><td>20 Okt 2026</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Diblokir" data-cls="bad" data-confirm="Blokir akun Rizky Hamdani? Pengguna tidak dapat masuk lagi." data-danger="true" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;, &quot;btn&quot;: &quot;btn-soft&quot;}" data-toast="Akun Rizky Hamdani diperbarui (mode demo).">Blokir</button></div></td></tr>
+                <tr><td><div class="cell-flex"><span class="avatar">TR</span><div><div class="cell-main">Toko Roti Sari</div><div class="cell-sub">rotisari@mail.com</div></div></div></td><td><span class="status ok">Donatur</span></td><td>15 Sep 2026</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Diblokir" data-cls="bad" data-confirm="Blokir akun Toko Roti Sari? Pengguna tidak dapat masuk lagi." data-danger="true" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;, &quot;btn&quot;: &quot;btn-soft&quot;}" data-toast="Akun Toko Roti Sari diperbarui (mode demo).">Blokir</button></div></td></tr>
+                <tr><td><div class="cell-flex"><span class="avatar">PA</span><div><div class="cell-main">Putri Ananda</div><div class="cell-sub">putri.a@mail.com</div></div></div></td><td><span class="status mute">Pembeli</span></td><td>01 Agu 2026</td><td><span class="status bad">Diblokir</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-soft" data-action="status" data-status="Aktif" data-cls="ok" data-alt="{&quot;label&quot;: &quot;Blokir&quot;, &quot;status&quot;: &quot;Diblokir&quot;, &quot;cls&quot;: &quot;bad&quot;, &quot;btn&quot;: &quot;btn-danger-soft&quot;, &quot;confirm&quot;: &quot;Blokir akun Putri Ananda? Pengguna tidak dapat masuk lagi.&quot;}" data-toast="Akun Putri Ananda diperbarui (mode demo).">Aktifkan</button></div></td></tr>
+                <tr><td><div class="cell-flex"><span class="avatar">WK</span><div><div class="cell-main">Warung Kandar Medan</div><div class="cell-sub">kandar@mail.com</div></div></div></td><td><span class="status ok">Donatur</span></td><td>28 Agu 2026</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Diblokir" data-cls="bad" data-confirm="Blokir akun Warung Kandar Medan? Pengguna tidak dapat masuk lagi." data-danger="true" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;, &quot;btn&quot;: &quot;btn-soft&quot;}" data-toast="Akun Warung Kandar Medan diperbarui (mode demo).">Blokir</button></div></td></tr>
+                <tr><td><div class="cell-flex"><span class="avatar">BS</span><div><div class="cell-main">Budi Santoso</div><div class="cell-sub">budi.s@mail.com</div></div></div></td><td><span class="status mute">Pembeli</span></td><td>05 Des 2026</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><button type="button" class="btn btn-sm btn-danger-soft" data-action="status" data-status="Diblokir" data-cls="bad" data-confirm="Blokir akun Budi Santoso? Pengguna tidak dapat masuk lagi." data-danger="true" data-alt="{&quot;label&quot;: &quot;Aktifkan&quot;, &quot;status&quot;: &quot;Aktif&quot;, &quot;cls&quot;: &quot;ok&quot;, &quot;btn&quot;: &quot;btn-soft&quot;}" data-toast="Akun Budi Santoso diperbarui (mode demo).">Blokir</button></div></td></tr>
+                <tr><td><div class="cell-flex"><span class="avatar">AS</span><div><div class="cell-main">Admin Sisa Baik</div><div class="cell-sub">admin@sisabaik.id</div></div></div></td><td><span class="status info">Admin</span></td><td>01 Jan 2026</td><td><span class="status ok">Aktif</span></td><td><div class="actions"><span class="cell-sub">—</span></div></td></tr>
+                </tbody>
+                </table>
+                </div>
+                <p class="empty-state" id="tUsers-empty" hidden>Tidak ada data yang cocok.</p>
+
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="../../bootstrap/js/bootstrap.bundle.js"></script>
+    <script src="../dashboard/panel.js"></script>
+</body>
+</html>
