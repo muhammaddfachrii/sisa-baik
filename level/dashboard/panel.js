@@ -74,7 +74,7 @@
                 { key: 'listing-form', label: 'Tambah Menu', href: 'listing-form.php', icon: 'plus' },
                 { group: 'Pesanan' },
                 { key: 'orders', label: 'Pesanan Masuk', href: 'orders.php', icon: 'clipboard', badge: '3' },
-                { key: 'history', label: 'Riwayat', href: 'history.html', icon: 'clock' },
+                { key: 'history', label: 'Riwayat', href: 'history.php', icon: 'clock' },
                 { group: 'Akun' },
                 { key: 'profile', label: 'Profil Toko', href: 'profile.html', icon: 'store' }
             ]
@@ -85,8 +85,8 @@
             profile: 'profile.html',
             items: [
                 { group: 'Akunku' },
-                { key: 'index', label: 'Ringkasan', href: 'pembeli.html', icon: 'home' },
-                { key: 'orders', label: 'Pesanan Saya', href: 'orders.html', icon: 'clipboard' },
+                { key: 'index', label: 'Ringkasan', href: 'pembeli.php', icon: 'home' },
+                { key: 'orders', label: 'Pesanan Saya', href: 'orders.php', icon: 'clipboard' },
                 { key: 'favorites', label: 'Favorit', href: 'favorites.html', icon: 'heart' },
                 { key: 'profile', label: 'Profil', href: 'profile.html', icon: 'user' },
                 { group: 'Jelajah' },
