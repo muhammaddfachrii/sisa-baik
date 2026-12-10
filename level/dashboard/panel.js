@@ -102,17 +102,41 @@
         return d.innerHTML;
     }
 
-    /* ---------- Shell (sidebar + topbar) ---------- */
+       /* ---------- Shell (sidebar + topbar) ---------- */
+    function initials(name) {
+        return name.trim().split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+    }
+
+    function logoutForm() {
+        var meta = document.querySelector('meta[name="csrf-token"]');
+        var input = document.querySelector('input[name="csrf"]');
+        var f = document.createElement('form');
+        f.method = 'post';
+        f.action = '../../login/logout.php';
+        f.hidden = true;
+        var t = document.createElement('input');
+        t.type = 'hidden';
+        t.name = 'csrf';
+        t.value = meta ? meta.content : (input ? input.value : '');
+        f.appendChild(t);
+        document.body.appendChild(f);
+        f.submit();
+    }
+
     function renderShell(panel) {
         var role = panel.dataset.role;
         var page = panel.dataset.page;
         var cfg = NAV[role];
         if (!cfg) { return; }
 
+        var name = panel.dataset.userName || cfg.user.name;
+        var sub = panel.dataset.userSub || cfg.user.sub;
+        var home = '../../index.php';
+
         var side = document.getElementById('sidebar');
         var html = '<div class="offcanvas-body"><div class="side-inner">' +
             '<div class="side-top">' +
-            '<a class="navbar-brand" href="../../index.html">' +
+            '<a class="navbar-brand" href="' + home + '">' +
             '<span class="brand-mark" aria-hidden="true">' + svg('leaf', 20) + '</span>' +
             '<span class="brand-text">Sisa Baik</span></a>' +
             '<button type="button" class="icon-btn d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#sidebar" aria-label="Tutup menu">' + svg('x', 18) + '</button>' +
@@ -126,33 +150,29 @@
                 return;
             }
             var active = it.key === page;
-            html += '<a class="side-link' + (active ? ' active' : '') + '" href="' + it.href + '"' +
+            var href = it.key === 'browse' ? home + '#menus' : it.href;
+            html += '<a class="side-link' + (active ? ' active' : '') + '" href="' + href + '"' +
                 (active ? ' aria-current="page"' : '') + '>' + svg(it.icon) +
                 '<span>' + esc(it.label) + '</span>' +
                 (it.badge ? '<span class="side-badge">' + esc(it.badge) + '</span>' : '') + '</a>';
         });
 
-        html += '</nav><div class="side-foot"><a class="side-link" href="../login/login.html">' +
+        html += '</nav><div class="side-foot"><a class="side-link js-logout" href="#">' +
             svg('logout') + '<span>Keluar</span></a></div></div></div>';
         side.innerHTML = html;
 
-        var u = cfg.user;
         var top = document.getElementById('topbar');
         top.innerHTML =
             '<button type="button" class="icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Buka menu">' + svg('menu', 20) + '</button>' +
             '<div class="topbar-title"><h1>' + esc(document.body.dataset.title || '') + '</h1></div>' +
-            '<a class="btn btn-ghost btn-sm d-none d-md-inline-flex" href="../index.html">Lihat situs</a>' +
+            '<a class="btn btn-ghost btn-sm d-none d-md-inline-flex" href="' + home + '">Lihat situs</a>' +
             '<div class="dropdown">' +
             '<button type="button" class="user-btn" data-bs-toggle="dropdown" aria-expanded="false">' +
-            '<span class="avatar">' + esc(u.initials) + '</span>' +
-            '<span class="user-meta d-none d-sm-flex"><strong>' + esc(u.name) + '</strong><small>' + esc(u.sub) + '</small></span></button>' +
+            '<span class="avatar">' + esc(initials(name)) + '</span>' +
+            '<span class="user-meta d-none d-sm-flex"><strong>' + esc(name) + '</strong><small>' + esc(sub) + '</small></span></button>' +
             '<ul class="dropdown-menu dropdown-menu-end">' +
             '<li><a class="dropdown-item" href="' + cfg.profile + '">' + (role === 'admin' ? 'Pengaturan' : 'Profil saya') + '</a></li>' +
-            '<li><a class="dropdown-item" href="../../index.html">Lihat situs</a></li>' +
-            '<li><hr class="dropdown-divider"></li>' +
-            '<li><a class="dropdown-item" href="../../index.html">Keluar</a></li>' +
-            '</ul></div>';
-    }
+            '<li><a class="dropdown-item" href="' + home + '">Lihat situs</a></li>' +
 
     /* ---------- Toast & confirm modal ---------- */
     var toastWrap;
