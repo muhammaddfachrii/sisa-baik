@@ -137,7 +137,7 @@ $flash = flash();
                             <button type="submit" name="aksi" value="aktifkan" class="btn btn-sm btn-soft">Aktifkan</button>
                         </form>
                     <?php elseif ($bisaDiubah && $u['status'] === 'menunggu'): ?>
-                        <a class="btn btn-sm btn-soft" href="donatur.html">Tinjau</a>
+                        <a class="btn btn-sm btn-soft" href="donatur.php">Tinjau</a>
                     <?php else: ?>
                         <span class="cell-sub">—</span>
                     <?php endif; ?>
