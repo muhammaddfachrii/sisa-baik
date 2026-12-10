@@ -1,10 +1,33 @@
+<?php
+/* Langkah 2: detail menu dari database. Alamat: menu/menu.php?id=... */
+require_once __DIR__ . '/../lib/menu.php';
+
+$id = filter_input(INPUT_GET, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$m  = null;
+if ($id) {
+    $st = db()->prepare('SELECT * FROM menus WHERE id = ?');
+    $st->execute([$id]);
+    $m = $st->fetch() ?: null;
+}
+if (!$m) {
+    http_response_code(404);
+}
+$bisa = $m && menu_orderable($m);
+$alasan = '';
+if ($m && !$bisa) {
+    if ($m['status'] !== 'aktif')                          $alasan = 'Menu ini sedang tidak tersedia.';
+    elseif (strtotime($m['expires_at']) <= time())         $alasan = 'Batas waktu ambil menu ini sudah lewat.';
+    else                                                   $alasan = 'Stok menu ini sudah habis.';
+}
+$judul = $m ? $m['nama'] : 'Menu tidak ditemukan';
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Nasi Kandar dari Restoran Padang Uni Una di Sisa Baik.">
-    <title>Nasi Kandar | Sisa Baik</title>
+    <meta name="description" content="<?= e($m ? $m['nama'] . ' dari ' . $m['toko'] . ' di Sisa Baik.' : 'Menu tidak ditemukan di Sisa Baik.') ?>">
+    <title><?= e($judul) ?> | Sisa Baik</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +56,7 @@
             </a>
 
             <div class="d-flex align-items-center gap-2 order-lg-3">
-                <a class="profile-btn" href="../login/login.html" title="Masuk ke akun" aria-label="Masuk ke akun">
+                <a class="profile-btn" href="../login/login.php" title="Masuk ke akun" aria-label="Masuk ke akun">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="12" cy="8" r="4"/>
                         <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
@@ -76,10 +99,19 @@
                 <ol class="breadcrumb">
                     <li class="breadcrumb-item"><a href="../index.php">Home</a></li>
                     <li class="breadcrumb-item"><a href="../index.php#menus">Rekomendasi</a></li>
-                    <li class="breadcrumb-item active" aria-current="page">Nasi Kandar</li>
+                    <li class="breadcrumb-item active" aria-current="page"><?= e($judul) ?></li>
                 </ol>
             </nav>
 
+            <?php if (!$m): ?>
+            <section class="product">
+                <div class="product-card text-center">
+                    <h1 class="product-title">Menu tidak ditemukan</h1>
+                    <p>Menu yang kamu cari tidak ada atau sudah dihapus.</p>
+                    <a href="../index.php#menus" class="btn btn-orange">Kembali ke daftar</a>
+                </div>
+            </section>
+            <?php else: ?>
             <!-- ===== PRODUCT ===== -->
             <section class="product">
                 <div class="row g-4 g-lg-5 align-items-start">
@@ -87,24 +119,26 @@
                     <!-- Foto -->
                     <div class="col-lg-6">
                         <div class="product-photo">
-                            <img src="../img/nasikandar.jpg" alt="Nasi Kandar">
+                            <img src="<?= e(img_url($m['gambar'])) ?>" alt="<?= e($m['nama']) ?>">
                         </div>
                     </div>
 
                     <!-- Info & pembelian -->
                     <div class="col-lg-6">
                         <div class="product-card">
-                            <span class="eyebrow">Makanan</span>
-                            <h1 class="product-title">Nasi Kandar</h1>
+                            <span class="eyebrow"><?= e(ucfirst($m['kategori'])) ?></span>
+                            <h1 class="product-title"><?= e($m['nama']) ?></h1>
                             <p class="product-store">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M3 9l1-5h16l1 5"/><path d="M4 9v11h16V9"/><path d="M9 20v-6h6v6"/>
                                 </svg>
-                                Restoran Padang Uni Una
+                                <?= e($m['toko']) ?> · <?= e(jarak_text($m['jarak_km'])) ?>
                             </p>
 
-                            <p class="product-price" id="unitPrice" data-price="120000">Rp 120.000</p>
+                            <p class="product-price" id="unitPrice" data-price="<?= (int) $m['harga'] ?>"><?= e(rupiah((int) $m['harga'])) ?></p>
+                            <p class="text-muted small">Sisa stok: <?= (int) $m['stok'] ?> · Ambil sebelum <?= e(date('d/m/Y H:i', strtotime($m['expires_at']))) ?></p>
 
+                            <?php if ($bisa): ?>
                             <div class="buy-row">
                                 <div class="qty" role="group" aria-label="Jumlah porsi">
                                     <button type="button" class="qty-btn" id="qtyMinus" aria-label="Kurangi jumlah">&minus;</button>
@@ -113,14 +147,21 @@
                                 </div>
                                 <p class="total">
                                     <span>Total</span>
-                                    <strong id="totalPrice">Rp 120.000</strong>
+                                    <strong id="totalPrice"><?= e(rupiah((int) $m['harga'])) ?></strong>
                                 </p>
                             </div>
 
                             <div class="d-grid gap-2">
-                                <button type="button" class="btn btn-orange btn-lg">Beli Sekarang</button>
+                                <button type="button" class="btn btn-orange btn-lg" id="btnBeli">Beli Sekarang</button>
                                 <a href="../index.php#menus" class="btn btn-ghost">Kembali ke daftar</a>
                             </div>
+                            <?php else: ?>
+                            <div class="alert alert-warning" role="alert"><?= e($alasan) ?></div>
+                            <div class="d-grid gap-2">
+                                <button type="button" class="btn btn-orange btn-lg" disabled>Tidak bisa dipesan</button>
+                                <a href="../index.php#menus" class="btn btn-ghost">Kembali ke daftar</a>
+                            </div>
+                            <?php endif; ?>
                         </div>
                     </div>
 
@@ -130,8 +171,10 @@
             <!-- ===== KETERANGAN ===== -->
             <section class="detail-section">
                 <h2>Keterangan</h2>
-                <p>Nasi Kandar adalah makanan khas Padang yang terdiri dari nasi putih, lauk pauk, dan sambal. Harga yang ditawarkan adalah Rp. 120.000.</p>
+                <p><?= e($m['deskripsi']) ?></p>
+                <p><?= nl2br(e($m['keterangan'])) ?></p>
             </section>
+            <?php endif; ?>
 
         </div>
     </main>
@@ -144,33 +187,38 @@
     </footer>
 
     <script src="../bootstrap/js/bootstrap.bundle.js"></script>
+<?php if ($bisa): ?>
     <script>
         (function () {
             var price = Number(document.getElementById('unitPrice').dataset.price);
+            var maxQty = Math.min(20, <?= (int) $m['stok'] ?>);
             var qty = 1;
             var valueEl = document.getElementById('qtyValue');
             var totalEl = document.getElementById('totalPrice');
             var minus = document.getElementById('qtyMinus');
+            var plus = document.getElementById('qtyPlus');
 
             function rupiah(n) {
-                return 'Rp ' + n.toLocaleString('id-ID');
+                return n === 0 ? 'Gratis' : 'Rp ' + n.toLocaleString('id-ID');
             }
 
             function render() {
                 valueEl.textContent = qty;
                 totalEl.textContent = rupiah(price * qty);
                 minus.disabled = qty <= 1;
+                plus.disabled = qty >= maxQty;
             }
 
             minus.addEventListener('click', function () {
                 if (qty > 1) { qty--; render(); }
             });
-            document.getElementById('qtyPlus').addEventListener('click', function () {
-                if (qty < 20) { qty++; render(); }
+            plus.addEventListener('click', function () {
+                if (qty < maxQty) { qty++; render(); }
             });
 
             render();
         })();
     </script>
+    <?php endif; ?>
 </body>
 </html>

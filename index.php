@@ -1,3 +1,12 @@
+<?php
+/* Langkah 2: beranda mengambil menu dari database (menggantikan kartu demo). */
+require_once __DIR__ . '/lib/menu.php';
+
+// Hanya menu yang bisa dipesan: aktif, stok > 0, belum kedaluwarsa.
+$ok = "status = 'aktif' AND stok > 0 AND expires_at > NOW()";
+$menus   = db()->query("SELECT * FROM menus WHERE $ok ORDER BY id DESC")->fetchAll();
+$segera  = db()->query("SELECT * FROM menus WHERE $ok ORDER BY expires_at ASC LIMIT 3")->fetchAll();
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -87,32 +96,19 @@
                             <div class="deadline-panel">
                                 <h2>Segera berakhir</h2>
 
+                                <?php foreach ($segera as $m): ?>
                                 <div class="deadline-item">
-                                    <div class="deadline-icon" aria-hidden="true">🍗</div>
+                                    <div class="deadline-icon" aria-hidden="true"><?= ikon_kategori($m['kategori']) ?></div>
                                     <div class="flex-grow-1">
-                                        <p class="title">Nasi ayam geprek</p>
-                                        <p class="meta">Geprek 77 · 0,8 km</p>
+                                        <p class="title"><a class="text-decoration-none text-reset" href="menu/menu.php?id=<?= (int) $m['id'] ?>"><?= e($m['nama']) ?></a></p>
+                                        <p class="meta"><?= e($m['toko']) ?> · <?= e(jarak_text($m['jarak_km'])) ?></p>
                                     </div>
-                                    <span class="badge-time">45 menit</span>
+                                    <span class="badge-time"><?= e(sisa_waktu($m['expires_at'])) ?></span>
                                 </div>
-
-                                <div class="deadline-item">
-                                    <div class="deadline-icon" aria-hidden="true">🍞</div>
-                                    <div class="flex-grow-1">
-                                        <p class="title">Roti tawar</p>
-                                        <p class="meta">Toko Roti Sari · 1,2 km</p>
-                                    </div>
-                                    <span class="badge-time">1 jam</span>
-                                </div>
-
-                                <div class="deadline-item">
-                                    <div class="deadline-icon" aria-hidden="true">🧋</div>
-                                    <div class="flex-grow-1">
-                                        <p class="title">Es teh susu</p>
-                                        <p class="meta">Kedai Teduh · 0,5 km</p>
-                                    </div>
-                                    <span class="badge-time">2 jam</span>
-                                </div>
+                                <?php endforeach; ?>
+                                <?php if (!$segera): ?>
+                                <p class="meta mb-0">Belum ada menu yang segera berakhir.</p>
+                                <?php endif; ?>
                             </div>
                         </div>
 
@@ -142,124 +138,30 @@
                 </div>
 
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="menuGrid">
-
-                    <div class="col" data-category="makanan">
+<?php foreach ($menus as $m): ?>
+                    <div class="col" data-category="<?= e($m['kategori']) ?>">
                         <article class="card food-card h-100">
                             <div class="card-img-wrap">
-                                <img src="img/nasikandar.jpg" class="card-img-top" alt="Nasi kandar" loading="lazy">
-                                <span class="price-tag">Rp 8.000</span>
+                                <img src="<?= e(img_url($m['gambar'])) ?>" class="card-img-top" alt="<?= e($m['nama']) ?>" loading="lazy">
+                                <span class="price-tag"><?= e(rupiah((int) $m['harga'])) ?></span>
                             </div>
                             <div class="card-body">
-                                <h3 class="card-title">Nasi Kandar</h3>
-                                <p class="card-text">Nasi hangat dengan lauk pilihan, porsi surplus dari dapur hari ini.</p>
+                                <h3 class="card-title"><?= e($m['nama']) ?></h3>
+                                <p class="card-text"><?= e($m['deskripsi']) ?></p>
                                 <div class="card-meta">
-                                    <span>Warung Kandar Medan</span>
+                                    <span><?= e($m['toko']) ?></span>
                                     <span class="dot">·</span>
-                                    <span>1,1 km</span>
+                                    <span><?= e(jarak_text($m['jarak_km'])) ?></span>
                                 </div>
                             </div>
-                            <a class="stretched-link" href="menu/menu.php" aria-label="Lihat detail Nasi Kandar"></a>
+                            <a class="stretched-link" href="menu/menu.php?id=<?= (int) $m['id'] ?>" aria-label="Lihat detail <?= e($m['nama']) ?>"></a>
                         </article>
                     </div>
-
-                    <div class="col" data-category="makanan">
-                        <article class="card food-card h-100">
-                            <div class="card-img-wrap">
-                                <img src="img/ayam.jpg" class="card-img-top" alt="Ayam goreng" loading="lazy">
-                                <span class="price-tag free">Gratis</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Ayam Goreng</h3>
-                                <p class="card-text">Ayam goreng renyah, tersedia sampai tutup hari ini.</p>
-                                <div class="card-meta">
-                                    <span>Geprek 77</span>
-                                    <span class="dot">·</span>
-                                    <span>0,8 km</span>
-                                </div>
-                            </div>
-                            <a class="stretched-link" href="menu/menu.php" aria-label="Lihat detail Ayam Goreng"></a>
-                        </article>
-                    </div>
-
-                    <div class="col" data-category="paketan">
-                        <article class="card food-card h-100">
-                            <div class="card-img-wrap">
-                                <img src="img/pizza.jpg" class="card-img-top" alt="Pizza" loading="lazy">
-                                <span class="price-tag">Rp 15.000</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Paket Pizza</h3>
-                                <p class="card-text">Beberapa potong pizza dalam satu paket hemat.</p>
-                                <div class="card-meta">
-                                    <span>Pizza Corner</span>
-                                    <span class="dot">·</span>
-                                    <span>1,6 km</span>
-                                </div>
-                            </div>
-                            <a class="stretched-link" href="menu/menu.php" aria-label="Lihat detail Paket Pizza"></a>
-                        </article>
-                    </div>
-
-                    <div class="col" data-category="makanan">
-                        <article class="card food-card h-100">
-                            <div class="card-img-wrap">
-                                <img src="img/spagetti.jpg" class="card-img-top" alt="Spageti" loading="lazy">
-                                <span class="price-tag">Rp 10.000</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Spageti</h3>
-                                <p class="card-text">Spageti saus tomat, masih hangat dan siap diambil.</p>
-                                <div class="card-meta">
-                                    <span>Kafe Nusantara</span>
-                                    <span class="dot">·</span>
-                                    <span>2,0 km</span>
-                                </div>
-                            </div>
-                            <a class="stretched-link" href="menu/menu.php" aria-label="Lihat detail Spageti"></a>
-                        </article>
-                    </div>
-
-                    <div class="col" data-category="camilan">
-                        <article class="card food-card h-100">
-                            <div class="card-img-wrap">
-                                <img src="img/jajanan.jpg" class="card-img-top" alt="Camilan" loading="lazy">
-                                <span class="price-tag">Rp 5.000</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Camilan Sore</h3>
-                                <p class="card-text">Aneka camilan sisa produksi hari ini dengan harga ringan.</p>
-                                <div class="card-meta">
-                                    <span>Toko Roti Sari</span>
-                                    <span class="dot">·</span>
-                                    <span>1,2 km</span>
-                                </div>
-                            </div>
-                            <a class="stretched-link" href="menu/menu.php" aria-label="Lihat detail Camilan Sore"></a>
-                        </article>
-                    </div>
-
-                    <div class="col" data-category="minuman">
-                        <article class="card food-card h-100">
-                            <div class="card-img-wrap">
-                                <img src="img/tehsusu.jpg" class="card-img-top" alt="Minuman" loading="lazy">
-                                <span class="price-tag free">Gratis</span>
-                            </div>
-                            <div class="card-body">
-                                <h3 class="card-title">Es Teh Susu</h3>
-                                <p class="card-text">Minuman dingin sisa stok kedai, bisa diambil langsung.</p>
-                                <div class="card-meta">
-                                    <span>Kedai Teduh</span>
-                                    <span class="dot">·</span>
-                                    <span>0,5 km</span>
-                                </div>
-                            </div>
-                            <a class="stretched-link" href="menu/menu.php" aria-label="Lihat detail Es Teh Susu"></a>
-                        </article>
-                    </div>
+                    <?php endforeach; ?>
 
                 </div>
 
-                <p class="empty-state" id="emptyState" hidden>Belum ada hasil yang cocok. Coba kata kunci atau kategori lain.</p>
+                <p class="empty-state" id="emptyState" <?= $menus ? 'hidden' : '' ?>><?= $menus ? 'Belum ada hasil yang cocok. Coba kata kunci atau kategori lain.' : 'Belum ada menu tersedia saat ini. Coba lagi nanti.' ?></p>
             </div>
         </section>
 

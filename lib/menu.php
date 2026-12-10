@@ -124,3 +124,39 @@ function menu_status_label(array $m): array
     }
     return ['Aktif', 'ok'];
 }
+
+/** Menu bisa dipesan bila aktif, stok masih ada, dan belum lewat batas waktu ambil. */
+function menu_orderable(array $m): bool
+{
+    return $m['status'] === 'aktif'
+        && (int) $m['stok'] > 0
+        && strtotime($m['expires_at']) > time();
+}
+
+/** Sisa waktu singkat, mis. "45 menit", "2 jam", "3 hari". */
+function sisa_waktu(string $expiresAt): string
+{
+    $s = strtotime($expiresAt) - time();
+    if ($s <= 0) {
+        return 'Berakhir';
+    }
+    if ($s < 3600) {
+        return max(1, (int) ceil($s / 60)) . ' menit';
+    }
+    if ($s < 86400) {
+        return (int) floor($s / 3600) . ' jam';
+    }
+    return (int) floor($s / 86400) . ' hari';
+}
+
+/** Ikon emoji kecil per kategori untuk panel "Segera berakhir". */
+function ikon_kategori(string $k): string
+{
+    return ['makanan' => '🍗', 'minuman' => '🧋', 'camilan' => '🍞', 'paketan' => '🍱'][$k] ?? '🍽️';
+}
+
+/** Teks jarak ala Indonesia: 0.8 => "0,8 km". */
+function jarak_text($km): string
+{
+    return number_format((float) $km, 1, ',', '.') . ' km';
+}
