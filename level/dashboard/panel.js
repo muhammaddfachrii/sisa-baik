@@ -50,7 +50,7 @@
             profile: 'settings.html',
             items: [
                 { group: 'Utama' },
-                { key: 'index', label: 'Dashboard', href: 'admin.html', icon: 'home' },
+                { key: 'index', label: 'Dashboard', href: 'admin.php', icon: 'home' },
                 { group: 'Kelola' },
                 { key: 'users', label: 'Pengguna', href: 'users.html', icon: 'users' },
                 { key: 'donatur', label: 'Verifikasi Donatur', href: 'donatur.html', icon: 'shield', badge: '3' },
@@ -101,6 +101,10 @@
         d.textContent = s == null ? '' : String(s);
         return d.innerHTML;
     }
+        function initials(name) {
+        return name.trim().split(/\s+/).slice(0, 2)
+            .map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+    }
     /* ---------- Logout (form POST + token CSRF) ---------- */
     var CSRF = (document.querySelector('meta[name="csrf-token"]') || {}).content || '';
     var LOGOUT_URL = '../../login/logout.php';
@@ -145,7 +149,14 @@
             '</div></div></div>';
         side.innerHTML = html;
 
-        var u = cfg.user;
+                var u = cfg.user;
+        if (panel.dataset.userName) {   
+            u = {
+                name: panel.dataset.userName,
+                sub: panel.dataset.userSub || cfg.label,
+                initials: initials(panel.dataset.userName)
+            };
+        }
         var top = document.getElementById('topbar');
         top.innerHTML =
             '<button type="button" class="icon-btn d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-controls="sidebar" aria-label="Buka menu">' + svg('menu', 20) + '</button>' +

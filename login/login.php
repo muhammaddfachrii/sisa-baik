@@ -5,7 +5,7 @@ require __DIR__ . '/../config/db.php';
 /* Halaman tujuan setelah login, per role.
    Nanti di langkah 4, kalau halaman panel sudah jadi .php, cukup ubah di sini. */
 const PANEL = [
-    'admin'   => '/level/admin/admin.html',
+        'admin'   => '/level/admin/admin.php',
     'donatur' => '/level/donatur/donatur.html',
     'pembeli' => '/level/pembeli/pembeli.html',
 ];
