@@ -7,7 +7,7 @@ require __DIR__ . '/../config/db.php';
 const PANEL = [
         'admin'   => '/level/admin/admin.php',
     'donatur' => '/level/donatur/donatur.html',
-    'pembeli' => '/level/pembeli/pembeli.html',
+        'pembeli' => '/level/pembeli/pembeli.php',
 ];
 
 function ke_panel(string $role): void

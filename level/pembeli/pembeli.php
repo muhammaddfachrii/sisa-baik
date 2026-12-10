@@ -43,6 +43,8 @@ $catatAktif = $aktif ? status_pesanan($aktif[0]['status'])[0] : 'Tidak ada yang 
     <meta name="robots" content="noindex">
     <title>Ringkasan | Sisa Baik</title>
 
+        <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
+
     <link rel="stylesheet" href="../../bootstrap/css/bootstrap.css">
     <link rel="stylesheet" href="../../dashboard/dashboard.css">
     <link rel="stylesheet" href="../dashboard/panel.css">
@@ -51,7 +53,8 @@ $catatAktif = $aktif ? status_pesanan($aktif[0]['status'])[0] : 'Tidak ada yang 
 <body data-title="Ringkasan">
 
     <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
-    <div class="panel" data-role="pembeli" data-page="index">
+        <div class="panel" data-role="pembeli" data-page="index"
+         data-user-name="<?= e($user['nama']) ?>" data-user-sub="<?= e(ucfirst($user['role'])) ?>">
         <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
 
         <div class="panel-main">
