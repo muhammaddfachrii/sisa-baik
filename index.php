@@ -1,6 +1,11 @@
 <?php
-/* Langkah 2: beranda mengambil menu dari database (menggantikan kartu demo). */
+/* Langkah 2 + 6: beranda mengambil menu dari database & tombol favorit untuk pembeli. */
 require_once __DIR__ . '/lib/menu.php';
+require_once __DIR__ . '/lib/favorit.php';
+
+$user   = current_user();
+$flash  = flash();
+$favIds = ($user && $user['role'] === 'pembeli') ? favorite_menu_ids((int) $user['id']) : [];
 
 // Hanya menu yang bisa dipesan: aktif, stok > 0, belum kedaluwarsa.
 $ok = "status = 'aktif' AND stok > 0 AND expires_at > NOW()";
@@ -51,7 +56,7 @@ $segera  = db()->query("SELECT * FROM menus WHERE $ok ORDER BY expires_at ASC LI
             <div class="collapse navbar-collapse order-lg-2" id="navbarSupportedContent">
                 <ul class="navbar-nav mx-lg-auto mb-3 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="/index.html">Home</a>
+                        <a class="nav-link active" aria-current="page" href="index.php">Home</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link" href="#rekomendasi">Rekomendasi</a>
@@ -70,6 +75,12 @@ $segera  = db()->query("SELECT * FROM menus WHERE $ok ORDER BY expires_at ASC LI
     </nav>
 
     <main id="konten">
+
+        <?php if ($flash): ?>
+        <div class="container mt-3">
+            <div class="alert alert-<?= $flash['type'] === 'success' ? 'success' : 'danger' ?> mb-0" role="alert"><?= e($flash['msg']) ?></div>
+        </div>
+        <?php endif; ?>
 
         <!-- ===== HERO ===== -->
         <section class="hero-wrap">
@@ -139,8 +150,21 @@ $segera  = db()->query("SELECT * FROM menus WHERE $ok ORDER BY expires_at ASC LI
 
                 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="menuGrid">
 <?php foreach ($menus as $m): ?>
+                    <?php $sudahFav = in_array((int) $m['id'], $favIds, true); ?>
                     <div class="col" data-category="<?= e($m['kategori']) ?>">
-                        <article class="card food-card h-100">
+                        <article class="card food-card h-100 position-relative">
+                            <?php if ($user && $user['role'] === 'pembeli'): ?>
+                            <form method="POST" action="menu/favorit.php" class="position-absolute top-0 end-0 m-2" style="z-index: 3;">
+                                <?= csrf_field() ?>
+                                <input type="hidden" name="menu_id" value="<?= (int) $m['id'] ?>">
+                                <input type="hidden" name="action" value="<?= $sudahFav ? 'remove' : 'add' ?>">
+                                <input type="hidden" name="redirect" value="<?= e($_SERVER['REQUEST_URI'] ?? BASE_URL . '/index.php') ?>">
+                                <button type="submit" class="btn btn-sm <?= $sudahFav ? 'btn-danger' : 'btn-light' ?>" aria-label="<?= $sudahFav ? 'Hapus favorit' : 'Tambah favorit' ?>" title="<?= $sudahFav ? 'Hapus dari favorit' : 'Simpan ke favorit' ?>">
+                                    <?= $sudahFav ? '♥' : '♡' ?>
+                                </button>
+                            </form>
+                            <?php endif; ?>
+
                             <div class="card-img-wrap">
                                 <img src="<?= e(img_url($m['gambar'])) ?>" class="card-img-top" alt="<?= e($m['nama']) ?>" loading="lazy">
                                 <span class="price-tag"><?= e(rupiah((int) $m['harga'])) ?></span>

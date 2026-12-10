@@ -1,7 +1,8 @@
 <?php
-/* Langkah 2 + 3: detail menu dari database, tombol Beli Sekarang mengirim POST ke menu/pesan.php.
+/* Langkah 2 + 3 + 6: detail menu dari database, tombol Beli Sekarang & Favorit.
  * Alamat: menu/menu.php?id=... */
 require_once __DIR__ . '/../lib/menu.php';
+require_once __DIR__ . '/../lib/favorit.php';
 
 $user      = current_user();
 $flash     = flash();
@@ -24,6 +25,7 @@ if ($m && !$bisa) {
     elseif (strtotime($m['expires_at']) <= time())         $alasan = 'Batas waktu ambil menu ini sudah lewat.';
     else                                                   $alasan = 'Stok menu ini sudah habis.';
 }
+$isFav = ($isPembeli && $m) ? is_favorite_menu((int) $user['id'], (int) $m['id']) : false;
 $judul = $m ? $m['nama'] : 'Menu tidak ditemukan';
 ?>
 <!DOCTYPE html>
@@ -174,12 +176,38 @@ $judul = $m ? $m['nama'] : 'Menu tidak ditemukan';
                                 <?php else: ?>
                                 <button type="button" class="btn btn-orange btn-lg" disabled>Hanya akun pembeli yang bisa memesan</button>
                                 <?php endif; ?>
+
+                                <?php if ($isPembeli): ?>
+                                <form method="POST" action="favorit.php" class="d-grid">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="menu_id" value="<?= (int) $m['id'] ?>">
+                                    <input type="hidden" name="action" value="<?= $isFav ? 'remove' : 'add' ?>">
+                                    <input type="hidden" name="redirect" value="<?= e($_SERVER['REQUEST_URI'] ?? BASE_URL . '/menu/menu.php?id=' . (int) $m['id']) ?>">
+                                    <button type="submit" class="btn <?= $isFav ? 'btn-dark' : 'btn-outline-secondary' ?>">
+                                        <?= $isFav ? 'Hapus dari Favorit' : 'Simpan ke Favorit' ?>
+                                    </button>
+                                </form>
+                                <?php endif; ?>
+
                                 <a href="../index.php#menus" class="btn btn-ghost">Kembali ke daftar</a>
                             </div>
                             <?php else: ?>
                             <div class="alert alert-warning" role="alert"><?= e($alasan) ?></div>
                             <div class="d-grid gap-2">
                                 <button type="button" class="btn btn-orange btn-lg" disabled>Tidak bisa dipesan</button>
+
+                                <?php if ($isPembeli): ?>
+                                <form method="POST" action="favorit.php" class="d-grid">
+                                    <?= csrf_field() ?>
+                                    <input type="hidden" name="menu_id" value="<?= (int) $m['id'] ?>">
+                                    <input type="hidden" name="action" value="<?= $isFav ? 'remove' : 'add' ?>">
+                                    <input type="hidden" name="redirect" value="<?= e($_SERVER['REQUEST_URI'] ?? BASE_URL . '/menu/menu.php?id=' . (int) $m['id']) ?>">
+                                    <button type="submit" class="btn <?= $isFav ? 'btn-dark' : 'btn-outline-secondary' ?>">
+                                        <?= $isFav ? 'Hapus dari Favorit' : 'Simpan ke Favorit' ?>
+                                    </button>
+                                </form>
+                                <?php endif; ?>
+
                                 <a href="../index.php#menus" class="btn btn-ghost">Kembali ke daftar</a>
                             </div>
                             <?php endif; ?>
