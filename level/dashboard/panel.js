@@ -50,11 +50,11 @@
             profile: 'settings.html',
             items: [
                 { group: 'Utama' },
-                { key: 'index', label: 'Dashboard', href: 'admin.html', icon: 'home' },
+                { key: 'index', label: 'Dashboard', href: 'admin.php', icon: 'home' },
                 { group: 'Kelola' },
-                { key: 'users', label: 'Pengguna', href: 'users.html', icon: 'users' },
-                { key: 'donatur', label: 'Verifikasi Donatur', href: 'donatur.html', icon: 'shield', badge: '3' },
-                { key: 'listings', label: 'Moderasi Menu', href: 'listings.html', icon: 'box' },
+                { key: 'users', label: 'Pengguna', href: 'users.php', icon: 'users' },
+                { key: 'donatur', label: 'Verifikasi Donatur', href: 'donatur.php', icon: 'shield' },
+                { key: 'listings', label: 'Moderasi Menu', href: 'listings.php', icon: 'box' },
                 { key: 'orders', label: 'Semua Pesanan', href: 'orders.html', icon: 'clipboard' },
                 { key: 'categories', label: 'Kategori', href: 'categories.html', icon: 'tag' },
                 { group: 'Analitik & sistem' },
@@ -68,7 +68,7 @@
             profile: 'profile.html',
             items: [
                 { group: 'Utama' },
-                { key: 'index', label: 'Dashboard', href: 'donatur.html', icon: 'home' },
+                { key: 'index', label: 'Dashboard', href: 'donatur.php', icon: 'home' },
                 { group: 'Menu' },
                 { key: 'listings', label: 'Menu Saya', href: 'listings.php', icon: 'box' },
                 { key: 'listing-form', label: 'Tambah Menu', href: 'listing-form.php', icon: 'plus' },
@@ -87,10 +87,10 @@
                 { group: 'Akunku' },
                 { key: 'index', label: 'Ringkasan', href: 'pembeli.php', icon: 'home' },
                 { key: 'orders', label: 'Pesanan Saya', href: 'orders.php', icon: 'clipboard' },
-                { key: 'favorites', label: 'Favorit', href: 'favorites.html', icon: 'heart' },
+                { key: 'favorites', label: 'Favorit', href: 'favorites.php ', icon: 'heart' },
                 { key: 'profile', label: 'Profil', href: 'profile.html', icon: 'user' },
                 { group: 'Jelajah' },
-                { key: 'browse', label: 'Cari makanan', href: '../index.html#menus', icon: 'search' }
+                { key: 'browse', label: 'Cari makanan', href: '../index.php#menus', icon: 'search' }
             ]
         }
     };
