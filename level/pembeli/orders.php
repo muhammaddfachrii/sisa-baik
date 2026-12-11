@@ -19,6 +19,7 @@ $flash   = flash();
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="csrf-token" content="<?= e(csrf_token()) ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>Pesanan Saya | Sisa Baik</title>
