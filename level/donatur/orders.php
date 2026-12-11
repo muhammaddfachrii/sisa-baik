@@ -149,7 +149,7 @@ $flash   = flash();
 <body data-title="Pesanan Masuk">
 
     <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
-    <div class="panel" data-role="donatur" data-page="orders">
+    <div class="panel" data-role="donatur" data-page="orders" data-user-name="<?= e($user['nama']) ?>" data-user-sub="<?= e(ucfirst($user['role'])) ?>">
         <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
 
         <div class="panel-main">

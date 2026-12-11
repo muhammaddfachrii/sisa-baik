@@ -47,7 +47,7 @@
         admin: {
             label: 'Admin',
             user: { name: 'Admin Sisa Baik', sub: 'Administrator', initials: 'AS' },
-            profile: 'settings.html',
+            profile: 'settings.php',
             items: [
                 { group: 'Utama' },
                 { key: 'index', label: 'Dashboard', href: 'admin.php', icon: 'home' },
@@ -55,17 +55,17 @@
                 { key: 'users', label: 'Pengguna', href: 'users.php', icon: 'users' },
                 { key: 'donatur', label: 'Verifikasi Donatur', href: 'donatur.php', icon: 'shield' },
                 { key: 'listings', label: 'Moderasi Menu', href: 'listings.php', icon: 'box' },
-                { key: 'orders', label: 'Semua Pesanan', href: 'orders.html', icon: 'clipboard' },
-                { key: 'categories', label: 'Kategori', href: 'categories.html', icon: 'tag' },
+                { key: 'orders', label: 'Semua Pesanan', href: 'orders.php', icon: 'clipboard' },
+                { key: 'categories', label: 'Kategori', href: 'categories.php', icon: 'tag' },
                 { group: 'Analitik & sistem' },
-                { key: 'reports', label: 'Laporan', href: 'reports.html', icon: 'chart' },
-                { key: 'settings', label: 'Pengaturan', href: 'settings.html', icon: 'settings' }
+                { key: 'reports', label: 'Laporan', href: 'reports.php', icon: 'chart' },
+                { key: 'settings', label: 'Pengaturan', href: 'settings.php', icon: 'settings' }
             ]
         },
         donatur: {
             label: 'Donatur',
             user: { name: 'Geprek 77', sub: 'Pak Hendra', initials: 'G7' },
-            profile: 'profile.html',
+            profile: 'profile.php',
             items: [
                 { group: 'Utama' },
                 { key: 'index', label: 'Dashboard', href: 'donatur.php', icon: 'home' },
@@ -73,22 +73,22 @@
                 { key: 'listings', label: 'Menu Saya', href: 'listings.php', icon: 'box' },
                 { key: 'listing-form', label: 'Tambah Menu', href: 'listing-form.php', icon: 'plus' },
                 { group: 'Pesanan' },
-                { key: 'orders', label: 'Pesanan Masuk', href: 'orders.php', icon: 'clipboard', badge: '3' },
+                { key: 'orders', label: 'Pesanan Masuk', href: 'orders.php', icon: 'clipboard' },
                 { key: 'history', label: 'Riwayat', href: 'history.php', icon: 'clock' },
                 { group: 'Akun' },
-                { key: 'profile', label: 'Profil Toko', href: 'profile.html', icon: 'store' }
+                { key: 'profile', label: 'Profil Toko', href: 'profile.php', icon: 'store' }
             ]
         },
         pembeli: {
             label: 'Pembeli',
             user: { name: 'Dewi Lestari', sub: 'Pembeli', initials: 'DL' },
-            profile: 'profile.html',
+            profile: 'profile.php',
             items: [
                 { group: 'Akunku' },
                 { key: 'index', label: 'Ringkasan', href: 'pembeli.php', icon: 'home' },
                 { key: 'orders', label: 'Pesanan Saya', href: 'orders.php', icon: 'clipboard' },
                 { key: 'favorites', label: 'Favorit', href: 'favorites.php', icon: 'heart' },
-                { key: 'profile', label: 'Profil', href: 'profile.html', icon: 'user' },
+                { key: 'profile', label: 'Profil', href: 'profile.php', icon: 'user' },
                 { group: 'Jelajah' },
                 { key: 'browse', label: 'Cari makanan', href: '../index.php#menus', icon: 'search' }
             ]
