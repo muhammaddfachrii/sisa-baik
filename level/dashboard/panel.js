@@ -87,7 +87,7 @@
                 { group: 'Akunku' },
                 { key: 'index', label: 'Ringkasan', href: 'pembeli.php', icon: 'home' },
                 { key: 'orders', label: 'Pesanan Saya', href: 'orders.php', icon: 'clipboard' },
-                { key: 'favorites', label: 'Favorit', href: 'favorites.php ', icon: 'heart' },
+                { key: 'favorites', label: 'Favorit', href: 'favorites.php', icon: 'heart' },
                 { key: 'profile', label: 'Profil', href: 'profile.html', icon: 'user' },
                 { group: 'Jelajah' },
                 { key: 'browse', label: 'Cari makanan', href: '../index.php#menus', icon: 'search' }
