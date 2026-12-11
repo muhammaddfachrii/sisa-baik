@@ -72,7 +72,7 @@ $expires = date('Y-m-d\TH:i', strtotime((string) $form['expires_at']) ?: time())
 <body data-title="<?= $isEdit ? 'Ubah' : 'Tambah' ?> Menu">
 
     <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
-    <div class="panel" data-role="donatur" data-page="listing-form">
+    <div class="panel" data-role="donatur" data-page="listing-form" data-user-name="<?= e($user['nama']) ?>" data-user-sub="<?= e(ucfirst($user['role'])) ?>">
         <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
 
         <div class="panel-main">

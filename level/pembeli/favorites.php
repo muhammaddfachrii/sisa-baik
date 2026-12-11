@@ -23,7 +23,7 @@ $items = get_favorite_menus_for_buyer((int) $user['id']);
 <body data-title="Favorit">
     <a class="skip-link" href="#konten">Lewati ke konten</a>
 
-    <div class="panel" data-role="pembeli" data-page="favorites">
+    <div class="panel" data-role="pembeli" data-page="favorites" data-user-name="<?= e($user['nama']) ?>" data-user-sub="<?= e(ucfirst($user['role'])) ?>">
         <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
 
         <div class="panel-main">

@@ -45,7 +45,7 @@ $riwayat = $st->fetchAll();
 <body data-title="Riwayat">
 
     <!-- Sidebar & topbar dibuat oleh ../dashboard/panel.js (menu tiap peran ada di sana) -->
-    <div class="panel" data-role="donatur" data-page="history">
+    <div class="panel" data-role="donatur" data-page="history" data-user-name="<?= e($user['nama']) ?>" data-user-sub="<?= e(ucfirst($user['role'])) ?>">
         <aside class="sidebar offcanvas-lg offcanvas-start" id="sidebar" tabindex="-1" aria-label="Menu samping"></aside>
 
         <div class="panel-main">

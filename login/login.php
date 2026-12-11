@@ -6,7 +6,7 @@ require __DIR__ . '/../config/db.php';
    Nanti di langkah 4, kalau halaman panel sudah jadi .php, cukup ubah di sini. */
 const PANEL = [
         'admin'   => '/level/admin/admin.php',
-    'donatur' => '/level/donatur/donatur.html',
+    'donatur' => '/level/donatur/donatur.php',
         'pembeli' => '/level/pembeli/pembeli.php',
 ];
 
